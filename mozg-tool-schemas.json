@@ -1,0 +1,4348 @@
+{
+  "sales_query": {
+    "inputSchema": {
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/Period",
+          "description": "Включительный период выборки. Фактические данные и план здесь заканчиваются на meta.maxDate; план будущих дат и незакрытого периода целиком — plan_query. Длина - до 366 дн. Начало - не раньше 2024-01-01."
+        },
+        "metrics": {
+          "description": "Публичные метрики из enum, минимум одна. Категории обозначены префиксами KITCHEN_, BAR_, HOOKAH_, OTHER_; не смешивайте показатели на гостя и на заказ. Плановые метрики (*_PLAN*) — только до meta.maxDate, для план-факта прошедших дней; полный план и план будущих дат — plan_query. С плановыми метриками и REVENUE_FORECAST_AMOUNT (например, REVENUE_PLAN_AMOUNT) limit и order_by допустимы только при group_by с RESTAURANT; автоматический limit при этих метриках не добавляется. Ответ с планом может содержать до 10000 строк (для ORDER_CHECK — до 500). Сужайте период и фильтры; meta.truncated предупреждает о возможном усечении.",
+          "items": {
+            "enum": [
+              "REVENUE_AMOUNT",
+              "REVENUE_PLAN_AMOUNT",
+              "REVENUE_FORECAST_AMOUNT",
+              "GUEST_COUNT_PLAN",
+              "AVERAGE_CHECK_PER_GUEST_PLAN_AMOUNT",
+              "KITCHEN_ITEMS_PER_GUEST_PLAN",
+              "BAR_ITEMS_PER_GUEST_PLAN",
+              "KITCHEN_REVENUE_AMOUNT",
+              "BAR_REVENUE_AMOUNT",
+              "HOOKAH_REVENUE_AMOUNT",
+              "PRICE_BASE_REVENUE_AMOUNT",
+              "PRICE_BASE_KITCHEN_REVENUE_AMOUNT",
+              "PRICE_BASE_BAR_REVENUE_AMOUNT",
+              "PRICE_BASE_HOOKAH_REVENUE_AMOUNT",
+              "PRICE_BASE_OTHER_REVENUE_AMOUNT",
+              "FOOD_COST_BASE_REVENUE_AMOUNT",
+              "FOOD_COST_BASE_KITCHEN_REVENUE_AMOUNT",
+              "FOOD_COST_BASE_BAR_REVENUE_AMOUNT",
+              "FOOD_COST_BASE_HOOKAH_REVENUE_AMOUNT",
+              "FOOD_COST_BASE_OTHER_REVENUE_AMOUNT",
+              "GUEST_COUNT",
+              "ORDER_COUNT",
+              "AVERAGE_CHECK_PER_GUEST_AMOUNT",
+              "AVERAGE_CHECK_PER_ORDER_AMOUNT",
+              "FOOD_COST_AMOUNT",
+              "KITCHEN_FOOD_COST_AMOUNT",
+              "BAR_FOOD_COST_AMOUNT",
+              "FOOD_COST_BASE_AMOUNT",
+              "FOOD_COST_BASE_KITCHEN_AMOUNT",
+              "FOOD_COST_BASE_BAR_AMOUNT",
+              "FOOD_COST_BASE_HOOKAH_AMOUNT",
+              "FOOD_COST_BASE_OTHER_AMOUNT",
+              "FOOD_COST_PERCENT",
+              "KITCHEN_FOOD_COST_PERCENT",
+              "BAR_FOOD_COST_PERCENT",
+              "MARGIN_AMOUNT",
+              "MARGIN_PERCENT",
+              "AVERAGE_MARGIN_PER_ORDER_AMOUNT",
+              "AVERAGE_MARGIN_PER_GUEST_AMOUNT",
+              "AVERAGE_KITCHEN_ITEM_PRICE_AMOUNT",
+              "AVERAGE_BAR_ITEM_PRICE_AMOUNT",
+              "AVERAGE_HOOKAH_ITEM_PRICE_AMOUNT",
+              "AVERAGE_OTHER_ITEM_PRICE_AMOUNT",
+              "KITCHEN_ITEMS_PER_GUEST",
+              "KITCHEN_ITEMS_PER_ORDER",
+              "BAR_ITEMS_PER_GUEST",
+              "BAR_ITEMS_PER_ORDER",
+              "HOOKAH_ITEMS_PER_GUEST",
+              "HOOKAH_ITEMS_PER_ORDER",
+              "OTHER_ITEMS_PER_GUEST",
+              "OTHER_ITEMS_PER_ORDER",
+              "BAR_ITEM_COUNT",
+              "BAR_PORTION_NORMALIZATION_COEFFICIENT",
+              "PRICE_BASE_KITCHEN_ITEM_COUNT",
+              "PRICE_BASE_BAR_ITEM_COUNT",
+              "PRICE_BASE_HOOKAH_ITEM_COUNT",
+              "PRICE_BASE_OTHER_ITEM_COUNT",
+              "HOOKAH_FOOD_COST_AMOUNT",
+              "OTHER_FOOD_COST_AMOUNT",
+              "HOOKAH_FOOD_COST_PERCENT",
+              "OTHER_FOOD_COST_PERCENT",
+              "HOOKAH_ITEM_COUNT",
+              "HOOKAH_PORTION_NORMALIZATION_COEFFICIENT",
+              "KITCHEN_ITEM_COUNT",
+              "KITCHEN_PORTION_NORMALIZATION_COEFFICIENT",
+              "BAR_MARGIN_AMOUNT",
+              "HOOKAH_MARGIN_AMOUNT",
+              "KITCHEN_MARGIN_AMOUNT",
+              "OTHER_MARGIN_AMOUNT",
+              "BAR_MARGIN_PERCENT",
+              "HOOKAH_MARGIN_PERCENT",
+              "KITCHEN_MARGIN_PERCENT",
+              "OTHER_MARGIN_PERCENT",
+              "OTHER_ITEM_COUNT",
+              "OTHER_PORTION_NORMALIZATION_COEFFICIENT",
+              "ITEM_COUNT",
+              "PORTION_NORMALIZATION_COEFFICIENT",
+              "ITEM_COUNT_BASE_KITCHEN_ITEM_COUNT",
+              "ITEM_COUNT_BASE_BAR_ITEM_COUNT",
+              "ITEM_COUNT_BASE_HOOKAH_ITEM_COUNT",
+              "ITEM_COUNT_BASE_OTHER_ITEM_COUNT",
+              "OTHER_REVENUE_AMOUNT",
+              "REVENUE_EXCLUDING_VAT_AMOUNT",
+              "BAR_REVENUE_EXCLUDING_VAT_AMOUNT",
+              "HOOKAH_REVENUE_EXCLUDING_VAT_AMOUNT",
+              "KITCHEN_REVENUE_EXCLUDING_VAT_AMOUNT",
+              "OTHER_REVENUE_EXCLUDING_VAT_AMOUNT",
+              "REVENUE_BEFORE_DISCOUNT_AMOUNT",
+              "DISCOUNT_AMOUNT",
+              "SURCHARGE_AMOUNT",
+              "DISCOUNT_ORDER_COUNT",
+              "SURCHARGE_ORDER_COUNT",
+              "ALL_PAYMENTS_AMOUNT",
+              "AVERAGE_ORDER_DURATION_MINUTES",
+              "AVERAGE_PRECHECK_DURATION_MINUTES",
+              "AVERAGE_ITEM_REVENUE_AMOUNT",
+              "AVERAGE_ITEM_COST_AMOUNT"
+            ],
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Compare"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Период сравнения; фактически применённый период возвращается в meta.compare. Длина - как у period, плюс 1 день, если compare включает 29 февраля. Начало, в том числе после сдвига lflyears, - не раньше 2024-01-01. С period пересекается не больше чем на 1 день."
+        },
+        "hide_zero_compare": {
+          "default": false,
+          "description": "Скрыть строки, у которых все compare-значения запрошенных метрик равны 0. Без compare не влияет на результат. Подходит для любого group_by; для сопоставимой базы ресторанов — group_by=[\"RESTAURANT\"]. Вместе с compare несовместим с limit и order_by; автоматический limit тогда не применяется, объём ограничен пределом сервера (meta.truncated).",
+          "title": "Hide Zero Compare",
+          "type": "boolean"
+        },
+        "group_by": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "DATE",
+                  "WEEK",
+                  "MONTH",
+                  "YEAR",
+                  "WEEKDAY",
+                  "RESTAURANT",
+                  "DEPARTMENT",
+                  "DEPARTMENT_TYPE",
+                  "GUEST_VISIT_OCCASION",
+                  "EMPLOYEE_ID",
+                  "HALL",
+                  "TABLE",
+                  "MENU_ITEM",
+                  "MENU_ITEM_GROUP",
+                  "MOZG_MENU_CATEGORY",
+                  "MOZG_MENU_CATEGORY_TYPE",
+                  "SA_MENU_CATEGORY",
+                  "TAX_CATEGORY",
+                  "ACCOUNTING_CATEGORY",
+                  "WORKSHOP",
+                  "SOURCE",
+                  "OPEN_HOUR",
+                  "CLOSE_HOUR",
+                  "ORDER_CHECK",
+                  "SUM_DIAPASON",
+                  "DURATION_DIAPASON"
+                ],
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Группировки результата из enum; один ресторан ограничивайте через filters.RESTAURANT_IDS. SUM_DIAPASON — диапазоны суммы заказа, ₽, в формате min-max (например, 0-2500); верхняя граница не входит в диапазон. Набор диапазонов настраивается в каждой организации отдельно, справочника нет: значения берите из результата запроса с этой group_by. DURATION_DIAPASON — диапазоны длительности заказа, минуты, в формате min-max (например, 0-60); значения тоже берите из результата. OPEN_HOUR / CLOSE_HOUR — час открытия / закрытия заказа: ключ — час 0–23, labels — подпись «12:00–12:59»; распределение по часам получайте этой группировкой, а одноимённые фильтры только сужают окно. HALL — залы ресторана (не путайте с DEPARTMENT), TABLE — столы. ORDER_CHECK — номер чека: по строке на заказ; номер не уникален между ресторанами, поэтому сочетайте с RESTAURANT или фильтром RESTAURANT_IDS. Уровни одной иерархии: MENU_ITEM → MENU_ITEM_GROUP → MOZG_MENU_CATEGORY → MOZG_MENU_CATEGORY_TYPE, TABLE → HALL, DATE → WEEK/MONTH/YEAR. Родительский уровень рядом с детальным добавляет колонку, а не строки; независимые разрезы перемножают строки. С ORDER_CHECK без order_by строки идут от последних чеков к первым. Почасовую загрузку кухни и бара отдаёт potentials_reports (wage_fund_kit / wage_fund_bar); загрузка официантов там только по дням.",
+          "title": "Group By"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SalesToolFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Фильтры ресторанов, подразделений, поводов визита, сотрудников, залов, столов, позиций меню, времени и состава заказа."
+        },
+        "totals": {
+          "default": true,
+          "description": "Добавить итоги: total по странице, overall по всей выборке, если возвращён upstream.",
+          "title": "Totals",
+          "type": "boolean"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Максимум строк в ответе. Сочетайте с order_by по нужной метрике, чтобы получить топ/антитоп без полной выборки. Без order_by по метрике limit возвращает ограниченный срез, а не рейтинг. Для ORDER_CHECK без order_by это последние N чеков. Без рейтинга limit подставляется автоматически (по умолчанию 1000) для разрезов TABLE, MENU_ITEM, MENU_ITEM_GROUP, MOZG_MENU_CATEGORY, MOZG_MENU_CATEGORY_TYPE, SA_MENU_CATEGORY, TAX_CATEGORY, ACCOUNTING_CATEGORY, ORDER_CHECK. Для остальных разрезов без топа не передавайте. Уменьшайте, если результат не влезает в контекст, и предупредите об усечении; увеличивайте (до 10000), если пользователь не нашёл нужные данные. totals.total относится к странице, totals.overall — ко всей выборке до limit, если upstream его вернул. При отсутствии overall не считайте total ограниченной страницы общим итогом. При плановых метриках и REVENUE_FORECAST_AMOUNT (например, REVENUE_PLAN_AMOUNT) limit допустим только с group_by RESTAURANT, автоматический limit не добавляется. С hide_zero_compare и compare limit недопустим.",
+          "title": "Limit"
+        },
+        "offset": {
+          "default": 0,
+          "description": "Смещение страницы upstream; правила продолжения — в analytics_guide.",
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "order_by": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SalesOrderByItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Сортировка результата. Поле должно присутствовать в group_by либо быть доступной для сортировки метрикой из metrics. Порядок элементов задаёт приоритет; поля не должны повторяться. С плановыми метриками и REVENUE_FORECAST_AMOUNT (например, REVENUE_PLAN_AMOUNT) сортировка допустима только при group_by с RESTAURANT. С hide_zero_compare и compare order_by недопустим.",
+          "title": "Order By"
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "cc28858a"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "Compare": {
+          "additionalProperties": false,
+          "description": "Период сравнения: либо lflyears, либо обе даты from и to — не вместе и не пустой объект.",
+          "examples": [
+            {
+              "from": "2026-07-01",
+              "to": "2026-07-31"
+            }
+          ],
+          "oneOf": [
+            {
+              "properties": {
+                "lflyears": {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                "from": {
+                  "type": "null"
+                },
+                "to": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "lflyears"
+              ]
+            },
+            {
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "lflyears": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          ],
+          "properties": {
+            "from": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата начала периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "From"
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата окончания периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "To"
+            },
+            "lflyears": {
+              "anyOf": [
+                {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Смещение основного периода в годах назад, от -3 до -1. Алгоритм сдвига не определён: для сравнения с аналогичным периодом прошлого года передавайте явные from/to.",
+              "examples": [
+                -1
+              ],
+              "title": "Lflyears"
+            }
+          },
+          "title": "Compare",
+          "type": "object"
+        },
+        "GuestCountFilter": {
+          "additionalProperties": false,
+          "description": "Условие на число гостей в заказе для sales/query.",
+          "properties": {
+            "operator": {
+              "description": "Сравнение: gt — больше, lt — меньше, eq — ровно.",
+              "enum": [
+                "gt",
+                "lt",
+                "eq"
+              ],
+              "title": "Operator",
+              "type": "string"
+            },
+            "value": {
+              "description": "Число гостей в заказе.",
+              "minimum": 0,
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "operator",
+            "value"
+          ],
+          "title": "GuestCountFilter",
+          "type": "object"
+        },
+        "HourRange": {
+          "additionalProperties": false,
+          "description": "Диапазон времени открытия или закрытия заказа для sales/query.",
+          "properties": {
+            "since": {
+              "description": "Время в формате HH:mm: часы от 00 до 23, минуты от 00 до 59.",
+              "examples": [
+                "09:05",
+                "18:30"
+              ],
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+              "title": "Since",
+              "type": "string"
+            },
+            "till": {
+              "description": "Конец диапазона в формате HH:mm; допустимо 24:00.",
+              "examples": [
+                "18:30",
+                "24:00"
+              ],
+              "pattern": "^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+              "title": "Till",
+              "type": "string"
+            }
+          },
+          "required": [
+            "since",
+            "till"
+          ],
+          "title": "HourRange",
+          "type": "object"
+        },
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        },
+        "SalesOrderByItem": {
+          "additionalProperties": false,
+          "description": "Публичный элемент сортировки sales_query.",
+          "properties": {
+            "field": {
+              "description": "Поле сортировки — метрика из metrics либо разрез из group_by.",
+              "enum": [
+                "ACCOUNTING_CATEGORY",
+                "ALL_PAYMENTS_AMOUNT",
+                "AVERAGE_BAR_ITEM_PRICE_AMOUNT",
+                "AVERAGE_CHECK_PER_GUEST_AMOUNT",
+                "AVERAGE_CHECK_PER_GUEST_PLAN_AMOUNT",
+                "AVERAGE_CHECK_PER_ORDER_AMOUNT",
+                "AVERAGE_HOOKAH_ITEM_PRICE_AMOUNT",
+                "AVERAGE_ITEM_COST_AMOUNT",
+                "AVERAGE_ITEM_REVENUE_AMOUNT",
+                "AVERAGE_KITCHEN_ITEM_PRICE_AMOUNT",
+                "AVERAGE_MARGIN_PER_GUEST_AMOUNT",
+                "AVERAGE_MARGIN_PER_ORDER_AMOUNT",
+                "AVERAGE_ORDER_DURATION_MINUTES",
+                "AVERAGE_OTHER_ITEM_PRICE_AMOUNT",
+                "AVERAGE_PRECHECK_DURATION_MINUTES",
+                "BAR_FOOD_COST_AMOUNT",
+                "BAR_FOOD_COST_PERCENT",
+                "BAR_ITEMS_PER_GUEST",
+                "BAR_ITEMS_PER_GUEST_PLAN",
+                "BAR_ITEMS_PER_ORDER",
+                "BAR_ITEM_COUNT",
+                "BAR_MARGIN_AMOUNT",
+                "BAR_MARGIN_PERCENT",
+                "BAR_PORTION_NORMALIZATION_COEFFICIENT",
+                "BAR_REVENUE_AMOUNT",
+                "BAR_REVENUE_EXCLUDING_VAT_AMOUNT",
+                "CLOSE_HOUR",
+                "DATE",
+                "DEPARTMENT",
+                "DEPARTMENT_TYPE",
+                "DISCOUNT_AMOUNT",
+                "DISCOUNT_ORDER_COUNT",
+                "DURATION_DIAPASON",
+                "EMPLOYEE_ID",
+                "FOOD_COST_AMOUNT",
+                "FOOD_COST_BASE_AMOUNT",
+                "FOOD_COST_BASE_BAR_AMOUNT",
+                "FOOD_COST_BASE_BAR_REVENUE_AMOUNT",
+                "FOOD_COST_BASE_HOOKAH_AMOUNT",
+                "FOOD_COST_BASE_HOOKAH_REVENUE_AMOUNT",
+                "FOOD_COST_BASE_KITCHEN_AMOUNT",
+                "FOOD_COST_BASE_KITCHEN_REVENUE_AMOUNT",
+                "FOOD_COST_BASE_OTHER_AMOUNT",
+                "FOOD_COST_BASE_OTHER_REVENUE_AMOUNT",
+                "FOOD_COST_BASE_REVENUE_AMOUNT",
+                "FOOD_COST_PERCENT",
+                "GUEST_COUNT",
+                "GUEST_COUNT_PLAN",
+                "GUEST_VISIT_OCCASION",
+                "HALL",
+                "HOOKAH_FOOD_COST_AMOUNT",
+                "HOOKAH_FOOD_COST_PERCENT",
+                "HOOKAH_ITEMS_PER_GUEST",
+                "HOOKAH_ITEMS_PER_ORDER",
+                "HOOKAH_ITEM_COUNT",
+                "HOOKAH_MARGIN_AMOUNT",
+                "HOOKAH_MARGIN_PERCENT",
+                "HOOKAH_PORTION_NORMALIZATION_COEFFICIENT",
+                "HOOKAH_REVENUE_AMOUNT",
+                "HOOKAH_REVENUE_EXCLUDING_VAT_AMOUNT",
+                "ITEM_COUNT",
+                "ITEM_COUNT_BASE_BAR_ITEM_COUNT",
+                "ITEM_COUNT_BASE_HOOKAH_ITEM_COUNT",
+                "ITEM_COUNT_BASE_KITCHEN_ITEM_COUNT",
+                "ITEM_COUNT_BASE_OTHER_ITEM_COUNT",
+                "KITCHEN_FOOD_COST_AMOUNT",
+                "KITCHEN_FOOD_COST_PERCENT",
+                "KITCHEN_ITEMS_PER_GUEST",
+                "KITCHEN_ITEMS_PER_GUEST_PLAN",
+                "KITCHEN_ITEMS_PER_ORDER",
+                "KITCHEN_ITEM_COUNT",
+                "KITCHEN_MARGIN_AMOUNT",
+                "KITCHEN_MARGIN_PERCENT",
+                "KITCHEN_PORTION_NORMALIZATION_COEFFICIENT",
+                "KITCHEN_REVENUE_AMOUNT",
+                "KITCHEN_REVENUE_EXCLUDING_VAT_AMOUNT",
+                "MARGIN_AMOUNT",
+                "MARGIN_PERCENT",
+                "MENU_ITEM",
+                "MENU_ITEM_GROUP",
+                "MONTH",
+                "MOZG_MENU_CATEGORY",
+                "MOZG_MENU_CATEGORY_TYPE",
+                "OPEN_HOUR",
+                "ORDER_CHECK",
+                "ORDER_COUNT",
+                "OTHER_FOOD_COST_AMOUNT",
+                "OTHER_FOOD_COST_PERCENT",
+                "OTHER_ITEMS_PER_GUEST",
+                "OTHER_ITEMS_PER_ORDER",
+                "OTHER_ITEM_COUNT",
+                "OTHER_MARGIN_AMOUNT",
+                "OTHER_MARGIN_PERCENT",
+                "OTHER_PORTION_NORMALIZATION_COEFFICIENT",
+                "OTHER_REVENUE_AMOUNT",
+                "OTHER_REVENUE_EXCLUDING_VAT_AMOUNT",
+                "PORTION_NORMALIZATION_COEFFICIENT",
+                "PRICE_BASE_BAR_ITEM_COUNT",
+                "PRICE_BASE_BAR_REVENUE_AMOUNT",
+                "PRICE_BASE_HOOKAH_ITEM_COUNT",
+                "PRICE_BASE_HOOKAH_REVENUE_AMOUNT",
+                "PRICE_BASE_KITCHEN_ITEM_COUNT",
+                "PRICE_BASE_KITCHEN_REVENUE_AMOUNT",
+                "PRICE_BASE_OTHER_ITEM_COUNT",
+                "PRICE_BASE_OTHER_REVENUE_AMOUNT",
+                "PRICE_BASE_REVENUE_AMOUNT",
+                "RESTAURANT",
+                "REVENUE_AMOUNT",
+                "REVENUE_BEFORE_DISCOUNT_AMOUNT",
+                "REVENUE_EXCLUDING_VAT_AMOUNT",
+                "REVENUE_FORECAST_AMOUNT",
+                "REVENUE_PLAN_AMOUNT",
+                "SA_MENU_CATEGORY",
+                "SOURCE",
+                "SUM_DIAPASON",
+                "SURCHARGE_AMOUNT",
+                "SURCHARGE_ORDER_COUNT",
+                "TABLE",
+                "TAX_CATEGORY",
+                "WEEK",
+                "WEEKDAY",
+                "WORKSHOP",
+                "YEAR"
+              ],
+              "examples": [
+                "REVENUE_AMOUNT"
+              ],
+              "title": "Field",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Направление сортировки.",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "sort"
+          ],
+          "title": "SalesOrderByItem",
+          "type": "object"
+        },
+        "SalesToolFilters": {
+          "additionalProperties": false,
+          "description": "Публичные модельные фильтры sales_query.",
+          "examples": [
+            {
+              "RESTAURANT_IDS": [
+                "1|R01",
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "RESTAURANT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID ресторанов из dictionaries.restaurants; null — все активные.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "title": "Restaurant Ids"
+            },
+            "DEPARTMENT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID подразделений из dictionaries.departments.",
+              "examples": [
+                [
+                  3,
+                  5
+                ]
+              ],
+              "title": "Department Ids"
+            },
+            "DEPARTMENT_TYPE_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID типов подразделений из dictionaries.department_types.",
+              "examples": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "title": "Department Type Ids"
+            },
+            "MOTIVE_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID мотивов из dictionaries.motives.",
+              "examples": [
+                [
+                  2
+                ]
+              ],
+              "title": "Motive Ids"
+            },
+            "EMPLOYEE_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID сотрудников из строк разреза EMPLOYEE_ID. Массив строк вида db_id|employee_id.",
+              "examples": [
+                [
+                  "1|E01",
+                  "2|E02"
+                ]
+              ],
+              "title": "Employee Ids"
+            },
+            "HALL_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+\\|[^\\s|Ѐ-ӿ]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Залы ресторана из dictionaries (тип halls). Массив строк вида db_id|rest_id|hall_id. Не путать с DEPARTMENT_IDS (подразделения).",
+              "examples": [
+                [
+                  "1|R01|H01"
+                ]
+              ],
+              "title": "Hall Ids"
+            },
+            "TABLE_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+\\|[^\\s|Ѐ-ӿ]+\\|[^\\s|Ѐ-ӿ]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Столы из dictionaries (тип tables). Массив строк вида db_id|rest_id|hall_id|table_id; стол уже содержит зал, HALL_IDS к нему не нужен.",
+              "examples": [
+                [
+                  "1|R01|H01|T01"
+                ]
+              ],
+              "title": "Table Ids"
+            },
+            "MENU_ITEM_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Конкретные позиции меню. Массив строк вида db_id|item_id.",
+              "examples": [
+                [
+                  "1|4521",
+                  "1|4522"
+                ]
+              ],
+              "title": "Menu Item Ids"
+            },
+            "MENU_ITEM_TITLES": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Названия позиций, точное совпадение (не поиск по подстроке). Одно название может относиться к нескольким разным позициям.",
+              "examples": [
+                [
+                  "Капучино"
+                ]
+              ],
+              "title": "Menu Item Titles"
+            },
+            "MENU_ITEM_GROUP_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Группы меню. Массив строк вида db_id|group_id; незаданная группа — db_id|0.",
+              "examples": [
+                [
+                  "1|17"
+                ]
+              ],
+              "title": "Menu Item Group Ids"
+            },
+            "DISCOUNT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Полные ID скидок из dictionaries_search (catalog_type=discounts).",
+              "examples": [
+                [
+                  "1|101"
+                ]
+              ],
+              "title": "Discount Ids"
+            },
+            "MOZG_MENU_CATEGORY_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Категории Mozg. Массив числовых ID; 0 — без категории.",
+              "examples": [
+                [
+                  4,
+                  0
+                ]
+              ],
+              "title": "Mozg Menu Category Ids"
+            },
+            "MOZG_MENU_CATEGORY_TYPES": {
+              "anyOf": [
+                {
+                  "items": {
+                    "maximum": 7,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Типы категорий меню Mozg. Массив чисел 0–7.",
+              "examples": [
+                [
+                  1,
+                  2
+                ]
+              ],
+              "title": "Mozg Menu Category Types"
+            },
+            "SA_MENU_CATEGORY_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Категории меню Системы Автоматизации (настраиваются клиентом в iiko или r_keeper). Массив строк вида db_id|categ_id, значения — из dictionaries (тип sa_menu_categories). Не путать с TAX_CATEGORY_IDS/ACCOUNTING_CATEGORY_IDS — это разные классификаторы.",
+              "examples": [
+                [
+                  "4|3d0aa832-dc98-bb81-019b-672dda9e35c2"
+                ]
+              ],
+              "title": "Sa Menu Category Ids"
+            },
+            "TAX_CATEGORY_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Налоговая категория (классификатор СА 1). Массив строк вида db_id|class1_id, значения — из dictionaries (тип tax_categories); незаданное значение — db_id|0.",
+              "examples": [
+                [
+                  "1|2561"
+                ]
+              ],
+              "title": "Tax Category Ids"
+            },
+            "ACCOUNTING_CATEGORY_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Бухгалтерская категория (классификатор СА 2). Массив строк вида db_id|class2_id, значения — из dictionaries (тип accounting_categories); незаданное значение — db_id|0.",
+              "examples": [
+                [
+                  "1|2561"
+                ]
+              ],
+              "title": "Accounting Category Ids"
+            },
+            "MENU_ITEM_TYPES": {
+              "anyOf": [
+                {
+                  "items": {
+                    "enum": [
+                      "DISH",
+                      "MODIFIER",
+                      "PREPARED",
+                      "GOODS",
+                      "SERVICE",
+                      "RATE",
+                      "OUTER"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Типы позиций: DISH, MODIFIER, PREPARED, GOODS, SERVICE, RATE, OUTER.",
+              "examples": [
+                [
+                  "DISH",
+                  "GOODS"
+                ]
+              ],
+              "title": "Menu Item Types"
+            },
+            "WORKSHOP_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Цехи позиций. Массив числовых workshop_id; незаданный цех — 0.",
+              "examples": [
+                [
+                  3,
+                  0
+                ]
+              ],
+              "title": "Workshop Ids"
+            },
+            "GOLIST_ONLY": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "При true остаются только позиции, входившие в действующий гоу-лист на дату продажи. Гоу-лист — позиции, отобранные организацией для отслеживания и управления (обычно из 5 или менее групп меню с максимальным эффектом).",
+              "examples": [
+                true
+              ],
+              "title": "Golist Only"
+            },
+            "STOPLIST_ONLY": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "При true остаются только позиции, входившие в действующий стоп-лист на время открытия заказа. Стоп-лист — блюда, временно недоступные из-за отсутствия сырья.",
+              "examples": [
+                true
+              ],
+              "title": "Stoplist Only"
+            },
+            "OPEN_HOUR": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HourRange"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Время открытия заказа: диапазон с обязательными since и till в формате HH:mm; 24:00 допустимо только для till; окно через полночь — since позже till.",
+              "examples": [
+                {
+                  "since": "09:00",
+                  "till": "12:00"
+                }
+              ]
+            },
+            "CLOSE_HOUR": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/HourRange"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Время закрытия заказа: диапазон с обязательными since и till в формате HH:mm; 24:00 допустимо только для till; окно через полночь — since позже till.",
+              "examples": [
+                {
+                  "since": "18:00",
+                  "till": "23:30"
+                }
+              ]
+            },
+            "ORDER_CHECK_NUMBERS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Номера чеков: названные пользователем или из строк разреза ORDER_CHECK; справочника чеков нет. Номер чека не уникален между ресторанами — передавайте вместе с RESTAURANT_IDS.",
+              "examples": [
+                [
+                  12345,
+                  12346
+                ]
+              ],
+              "title": "Order Check Numbers"
+            },
+            "GUEST_COUNT": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/GuestCountFilter"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Отбор заказов по числу гостей: {operator, value}, operator — gt (больше), lt (меньше) или eq (ровно). Нестрогих сравнений нет: «2 и более» — {gt: 1}; диапазон одним условием не задаётся. Не путать с метрикой GUEST_COUNT.",
+              "examples": [
+                {
+                  "operator": "gt",
+                  "value": 2
+                }
+              ]
+            },
+            "CURRENCY_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\sЀ-ӿ]*$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Методы оплаты. Массив ID вида db_id|curr_id из dictionaries (тип payment_methods); незаданный/служебный метод — db_id|.",
+              "examples": [
+                [
+                  "1|CARD"
+                ]
+              ],
+              "title": "Currency Ids"
+            },
+            "SOURCE": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Источники заказов. Массив строковых значений из dictionaries (тип order_sources).",
+              "examples": [
+                [
+                  "iikoWaiter",
+                  "DC"
+                ]
+              ],
+              "title": "Source"
+            }
+          },
+          "title": "SalesToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "sales_queryArguments"
+    }
+  },
+  "wage_fund_query": {
+    "inputSchema": {
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/Period",
+          "description": "Включительный период выборки. Длина - до 366 дн. Начало - не раньше 2024-01-01."
+        },
+        "metrics": {
+          "description": "Публичные метрики ФОТ из enum. Метрики с суффиксом _PERCENT_CHANGE_PP содержат готовое отклонение в процентных пунктах и требуют compare.",
+          "items": {
+            "enum": [
+              "WAGE_FUND_AMOUNT",
+              "WAGE_FUND_PERCENT",
+              "WAGE_FUND_PERCENT_CHANGE_PP",
+              "KITCHEN_WAGE_FUND_AMOUNT",
+              "KITCHEN_WAGE_FUND_PERCENT",
+              "KITCHEN_WAGE_FUND_PERCENT_CHANGE_PP",
+              "BAR_WAGE_FUND_AMOUNT",
+              "BAR_WAGE_FUND_PERCENT",
+              "BAR_WAGE_FUND_PERCENT_CHANGE_PP"
+            ],
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Compare"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Период сравнения; обязателен для *_PERCENT_CHANGE_PP, автоматически не выбирается. Задайте from/to либо lflyears; для сравнения с прошлым годом — from/to. Фактический период возвращается в meta.compare. Длина - как у period, плюс 1 день, если compare включает 29 февраля. Начало, в том числе после сдвига lflyears, - не раньше 2024-01-01. С period пересекается не больше чем на 1 день."
+        },
+        "group_by": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "DATE",
+                  "WEEK",
+                  "MONTH",
+                  "YEAR",
+                  "WEEKDAY",
+                  "RESTAURANT"
+                ],
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Группировки результата из enum; один ресторан ограничивайте через filters.RESTAURANT_IDS.",
+          "title": "Group By"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RestaurantToolFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Фильтр ресторанов по ID в RESTAURANT_IDS."
+        },
+        "totals": {
+          "default": true,
+          "description": "Добавить итоги. Для общего результата используйте totals, а не сумму строк.",
+          "title": "Totals",
+          "type": "boolean"
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "40ebeff9"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "Compare": {
+          "additionalProperties": false,
+          "description": "Период сравнения: либо lflyears, либо обе даты from и to — не вместе и не пустой объект.",
+          "examples": [
+            {
+              "from": "2026-07-01",
+              "to": "2026-07-31"
+            }
+          ],
+          "oneOf": [
+            {
+              "properties": {
+                "lflyears": {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                "from": {
+                  "type": "null"
+                },
+                "to": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "lflyears"
+              ]
+            },
+            {
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "lflyears": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          ],
+          "properties": {
+            "from": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата начала периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "From"
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата окончания периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "To"
+            },
+            "lflyears": {
+              "anyOf": [
+                {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Смещение основного периода в годах назад, от -3 до -1. Алгоритм сдвига не определён: для сравнения с аналогичным периодом прошлого года передавайте явные from/to.",
+              "examples": [
+                -1
+              ],
+              "title": "Lflyears"
+            }
+          },
+          "title": "Compare",
+          "type": "object"
+        },
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        },
+        "RestaurantToolFilters": {
+          "additionalProperties": false,
+          "description": "Публичный модельный фильтр ресторанов для кубов без других измерений.",
+          "examples": [
+            {
+              "RESTAURANT_IDS": [
+                "1|R01",
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "RESTAURANT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID ресторанов из dictionaries.restaurants; null — все активные.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "title": "Restaurant Ids"
+            }
+          },
+          "title": "RestaurantToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "wage_fund_queryArguments"
+    }
+  },
+  "write_offs_query": {
+    "inputSchema": {
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/Period",
+          "description": "Включительный период выборки. Длина - до 366 дн. Начало - не раньше 2024-01-01."
+        },
+        "metrics": {
+          "description": "Публичные метрики списаний из enum. WRITE_OFF_QUANTITY — суммарное количество списанных позиций (число, не сумма и не проценты). WRITE_OFF_PERCENT_CHANGE_PP сравнивает периоды и требует compare, а WRITE_OFF_PERCENT_VS_PLAN_PP — факт с планом в одном периоде.",
+          "items": {
+            "enum": [
+              "WRITE_OFF_QUANTITY",
+              "WRITE_OFF_AMOUNT",
+              "WRITE_OFF_PERCENT",
+              "WRITE_OFF_PERCENT_CHANGE_PP",
+              "WRITE_OFF_PLAN_PERCENT",
+              "WRITE_OFF_PERCENT_VS_PLAN_PP"
+            ],
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Compare"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Период сравнения; обязателен для WRITE_OFF_PERCENT_CHANGE_PP. Для WRITE_OFF_PERCENT_VS_PLAN_PP не требуется. Задайте from/to либо lflyears; для сравнения с прошлым годом — from/to. Автоматически не выбирается. Фактический период возвращается в meta.compare. Длина - как у period, плюс 1 день, если compare включает 29 февраля. Начало, в том числе после сдвига lflyears, - не раньше 2024-01-01. С period пересекается не больше чем на 1 день."
+        },
+        "group_by": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "DATE",
+                  "WEEK",
+                  "MONTH",
+                  "YEAR",
+                  "WEEKDAY",
+                  "RESTAURANT",
+                  "PAYMENT_METHOD_GROUP",
+                  "PAYMENT_METHOD",
+                  "PRODUCT"
+                ],
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Группировки результата из enum. PAYMENT_METHOD — статья списания (причина в терминах сети), PAYMENT_METHOD_GROUP — группа статей, её родительский уровень: рядом с PAYMENT_METHOD добавляет колонку, а не строки. PRODUCT — товары/позиции; справочника нет, ID берите из строк результата с этой group_by. PRODUCT несовместим с плановыми метриками (WRITE_OFF_PLAN_PERCENT, WRITE_OFF_PERCENT_VS_PLAN_PP).",
+          "title": "Group By"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WriteOffsToolFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Фильтр по RESTAURANT_IDS и/или PRODUCT_IDS. PRODUCT_IDS несовместим с плановыми метриками (WRITE_OFF_PLAN_PERCENT, WRITE_OFF_PERCENT_VS_PLAN_PP)."
+        },
+        "totals": {
+          "default": true,
+          "description": "Добавить итоги. Для общего результата используйте totals, а не сумму строк.",
+          "title": "Totals",
+          "type": "boolean"
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "0acf0727"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "Compare": {
+          "additionalProperties": false,
+          "description": "Период сравнения: либо lflyears, либо обе даты from и to — не вместе и не пустой объект.",
+          "examples": [
+            {
+              "from": "2026-07-01",
+              "to": "2026-07-31"
+            }
+          ],
+          "oneOf": [
+            {
+              "properties": {
+                "lflyears": {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                "from": {
+                  "type": "null"
+                },
+                "to": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "lflyears"
+              ]
+            },
+            {
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "lflyears": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          ],
+          "properties": {
+            "from": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата начала периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "From"
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата окончания периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "To"
+            },
+            "lflyears": {
+              "anyOf": [
+                {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Смещение основного периода в годах назад, от -3 до -1. Алгоритм сдвига не определён: для сравнения с аналогичным периодом прошлого года передавайте явные from/to.",
+              "examples": [
+                -1
+              ],
+              "title": "Lflyears"
+            }
+          },
+          "title": "Compare",
+          "type": "object"
+        },
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        },
+        "WriteOffsToolFilters": {
+          "additionalProperties": false,
+          "description": "Публичный модельный фильтр write_offs_query.",
+          "examples": [
+            {
+              "RESTAURANT_IDS": [
+                "1|R01",
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "RESTAURANT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID ресторанов из dictionaries.restaurants; null — все активные.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "title": "Restaurant Ids"
+            },
+            "PRODUCT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\sЀ-ӿ]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID товаров/позиций. Справочника нет — значения берите из строк запроса с group_by=PRODUCT. Несовместимо с плановыми метриками (WRITE_OFF_PLAN_PERCENT, WRITE_OFF_PERCENT_VS_PLAN_PP).",
+              "examples": [
+                [
+                  "1|ITEM01"
+                ]
+              ],
+              "title": "Product Ids"
+            }
+          },
+          "title": "WriteOffsToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "write_offs_queryArguments"
+    }
+  },
+  "abc_analysis_query": {
+    "inputSchema": {
+      "properties": {
+        "organization_id": {
+          "description": "ID организации из organizations.",
+          "exclusiveMinimum": 0,
+          "title": "Organization Id",
+          "type": "integer"
+        },
+        "period": {
+          "$ref": "#/$defs/Period"
+        },
+        "metrics": {
+          "description": "Показатели ABC-анализа. Для формирования abcCode передайте не менее трёх разных метрик.",
+          "items": {
+            "enum": [
+              "ITEM_COUNT",
+              "SALES_QUANTITY_WITHOUT_PORTION_COEFFICIENT",
+              "SALES_QUANTITY_WITHOUT_PORTION_COEFFICIENT_PERCENT",
+              "SALES_QUANTITY_WITH_PORTION_COEFFICIENT",
+              "SALES_QUANTITY_WITH_PORTION_COEFFICIENT_PERCENT",
+              "SALES_QUANTITY_WITH_MOTIVATIONAL_COEFFICIENT",
+              "SALES_QUANTITY_WITH_MOTIVATIONAL_COEFFICIENT_PERCENT",
+              "REVENUE_AMOUNT",
+              "GROSS_MARGIN_AMOUNT",
+              "GROSS_MARGIN_PERCENT",
+              "GROSS_MARGIN_SHARE_PERCENT",
+              "AVERAGE_MENU_PRICE",
+              "COST_PER_UNIT",
+              "MARGIN_PER_UNIT",
+              "RECIPE_COST_PERCENT",
+              "SALES_COST_PERCENT",
+              "GROUP_AVERAGE_PRICE_DEVIATION_PERCENT",
+              "PROFITABILITY_FACTOR_DEVIATION_PERCENT",
+              "KASAVANA_SMITH_RANK",
+              "PAVESIK_RANK",
+              "WELCOMEPRO_RANK",
+              "SALES_COST_AMOUNT",
+              "MARKUP_PERCENT",
+              "DISCOUNTED_MARKUP_PERCENT",
+              "AVERAGE_REVENUE_PER_UNIT",
+              "WEIGHTED_AVERAGE_PRICE",
+              "AVERAGE_PRICE_DISCOUNT_DEVIATION_PERCENT",
+              "PRICE_RELEVANCE_WITHOUT_DISCOUNT_PERCENT",
+              "PRICE_RELEVANCE_WITH_DISCOUNT_PERCENT",
+              "PORTION_COEFFICIENT",
+              "MOTIVATIONAL_COEFFICIENT",
+              "TICKET_TIME",
+              "WRITE_OFF_QUANTITY",
+              "WRITE_OFF_AMOUNT",
+              "WRITE_OFF_PERCENT"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "abc_ratio": {
+          "default": "50_30_20",
+          "description": "50_30_20 — базовый вариант для ресторанного меню: A до 50%, B следующие 30%, C последние 20% накопительной доли; 50_30_15_5 — делит последние 20% накопительной доли на классы C и D; 80_15_5 — для большого ассортимента, например тысяч SKU.",
+          "enum": [
+            "50_30_20",
+            "80_15_5",
+            "50_30_15_5"
+          ],
+          "title": "Abc Ratio",
+          "type": "string"
+        },
+        "quantity_mode": {
+          "default": "plain",
+          "enum": [
+            "plain",
+            "portion",
+            "motivational"
+          ],
+          "title": "Quantity Mode",
+          "type": "string"
+        },
+        "include_modifier_cost": {
+          "default": true,
+          "title": "Include Modifier Cost",
+          "type": "boolean"
+        },
+        "include_orphan_modifiers": {
+          "default": false,
+          "title": "Include Orphan Modifiers",
+          "type": "boolean"
+        },
+        "real_money_only": {
+          "default": true,
+          "title": "Real Money Only",
+          "type": "boolean"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AbcFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "4c9d2453"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "organization_id",
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "AbcFilterSet": {
+          "additionalProperties": false,
+          "description": "Фильтры отчёта в идентификаторах Mozg.",
+          "properties": {
+            "rest": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Рестораны в формате db_id|rest_rid.",
+              "examples": [
+                [
+                  "1|R01"
+                ]
+              ],
+              "title": "Rest"
+            },
+            "hllg": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID подразделений.",
+              "examples": [
+                [
+                  3
+                ]
+              ],
+              "title": "Hllg"
+            },
+            "hall": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+\\|[^\\s|Ѐ-ӿ]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Залы в формате db_id|rest_id|hall_id.",
+              "examples": [
+                [
+                  "1|R01|H01"
+                ]
+              ],
+              "title": "Hall"
+            },
+            "item_id": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Позиции меню: db_id|item_id.",
+              "examples": [
+                [
+                  "1|ITEM01"
+                ]
+              ],
+              "title": "Item Id"
+            },
+            "item_group": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Товарные группы в формате db_id|group_id. Для сопоставимых ABC-классов передавайте одну группу в filters.include.item_group на вызов, даже если пользователь запросил несколько групп.",
+              "examples": [
+                [
+                  "1|GROUP01"
+                ]
+              ],
+              "title": "Item Group"
+            },
+            "menu_category": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID категорий меню Mozg. Используйте только ID из достоверного источника; источник в доступных справочниках не подтверждён.",
+              "title": "Menu Category"
+            },
+            "menu_category_type": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID типов категорий меню Mozg.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Menu Category Type"
+            },
+            "category_sa": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Категории меню СА: db_id|categ_id.",
+              "examples": [
+                [
+                  "1|CAT01"
+                ]
+              ],
+              "title": "Category Sa"
+            },
+            "class1": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Классификатор СА 1: db_id|class1_id.",
+              "examples": [
+                [
+                  "1|CLASS01"
+                ]
+              ],
+              "title": "Class1"
+            },
+            "class2": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Классификатор СА 2: db_id|class2_id.",
+              "examples": [
+                [
+                  "1|CLASS02"
+                ]
+              ],
+              "title": "Class2"
+            },
+            "workshop": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID цехов. Используйте только ID из достоверного источника; источник в доступных справочниках не подтверждён.",
+              "title": "Workshop"
+            },
+            "currency": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\sЀ-ӿ]*$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Методы оплаты в формате db_id|curr_id.",
+              "examples": [
+                [
+                  "1|CARD"
+                ]
+              ],
+              "title": "Currency"
+            },
+            "cooking_place": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Места приготовления в формате db_id|print_id. Используйте только ID из достоверного источника; источник в доступных справочниках не подтверждён.",
+              "examples": [
+                [
+                  "1|PRINT01"
+                ]
+              ],
+              "title": "Cooking Place"
+            }
+          },
+          "title": "AbcFilterSet",
+          "type": "object"
+        },
+        "AbcFilters": {
+          "additionalProperties": false,
+          "description": "Включающие и исключающие фильтры; исключения имеют приоритет.",
+          "properties": {
+            "include": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AbcFilterSet"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AbcFilterSet"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "title": "AbcFilters",
+          "type": "object"
+        },
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "abc_analysis_queryArguments"
+    }
+  },
+  "liquidity_item_analysis_query": {
+    "inputSchema": {
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/Period"
+        },
+        "metrics": {
+          "description": "Выберите уникальные метрики на всех уровнях отчёта. Для анализа запаса используйте LIQUIDITY_DAYS и LIQUIDITY_NORMAL_DAYS; для суммы остатка — STORE_BALANCE_END_AMOUNT. Статус и дата поступления входят в карточку позиции.",
+          "items": {
+            "enum": [
+              "STORE_BALANCE_START_QUANTITY",
+              "STORE_BALANCE_START_AMOUNT",
+              "STORE_BALANCE_END_QUANTITY",
+              "STORE_BALANCE_END_AMOUNT",
+              "LIQUIDITY_PER_DAY_QUANTITY",
+              "LIQUIDITY_PER_DAY_AMOUNT",
+              "LIQUIDITY_DAYS",
+              "LIQUIDITY_NORMAL_DAYS",
+              "LIQUIDITY_LEFTOVERS_AMOUNT",
+              "LIQUIDITY_NORMAL_AMOUNT",
+              "LIQUIDITY_EXCESS_AMOUNT",
+              "LIQUIDITY_BELOW_NORMAL_AMOUNT",
+              "LIQUIDITY_POTENTIAL_AMOUNT",
+              "LIQUIDITY_BELOW_NORMAL_POTENTIAL_AMOUNT"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Period"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiquidityItemFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "available_deviation": {
+          "default": 20,
+          "description": "Допустимое отклонение от нормы ликвидности, %.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Available Deviation",
+          "type": "integer"
+        },
+        "report_version": {
+          "default": "common",
+          "enum": [
+            "common",
+            "potentials"
+          ],
+          "title": "Report Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "cbd364ae"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "LiquidityItemFilterSet": {
+          "additionalProperties": false,
+          "description": "Фильтры одного направления отчёта.",
+          "properties": {
+            "rest": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID из dictionaries.restaurants.",
+              "examples": [
+                [
+                  "1|R01"
+                ]
+              ],
+              "title": "Rest"
+            },
+            "store": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID из dictionaries_search, warehouses.",
+              "examples": [
+                [
+                  "1|STORE01"
+                ]
+              ],
+              "title": "Store"
+            },
+            "item": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\sЀ-ӿ]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Подтверждённые ключи товаров db_id|item_id в выбранной организации.",
+              "examples": [
+                [
+                  "1|ITEM01"
+                ]
+              ],
+              "title": "Item"
+            },
+            "categ_mozg": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Подтверждённые ID категорий Mozg.",
+              "examples": [
+                [
+                  10
+                ]
+              ],
+              "title": "Categ Mozg"
+            },
+            "group_liquidity": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Подтверждённые ID групп ликвидности.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Group Liquidity"
+            }
+          },
+          "title": "LiquidityItemFilterSet",
+          "type": "object"
+        },
+        "LiquidityItemFilters": {
+          "additionalProperties": false,
+          "description": "Исключения имеют приоритет над включением.",
+          "properties": {
+            "include": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LiquidityItemFilterSet"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "exclude": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LiquidityItemFilterSet"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Приоритет над include."
+            }
+          },
+          "title": "LiquidityItemFilters",
+          "type": "object"
+        },
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "liquidity_item_analysis_queryArguments"
+    }
+  },
+  "potentials_query": {
+    "inputSchema": {
+      "properties": {
+        "metrics": {
+          "description": "Публичные метрики потенциалов из enum; это оценка, а не фактическая сумма.",
+          "items": {
+            "enum": [
+              "SALES_PROFIT_GROWTH_POTENTIAL_AMOUNT",
+              "SALES_PROFIT_GROWTH_POTENTIAL_PERCENT",
+              "SALES_PROFIT_GROWTH_POTENTIAL_DYNAMICS_AMOUNT",
+              "LIQUIDITY_POTENTIAL_AMOUNT",
+              "LIQUIDITY_POTENTIAL_PERCENT",
+              "LIQUIDITY_POTENTIAL_DYNAMICS_AMOUNT",
+              "INVENTORY_POTENTIAL_AMOUNT",
+              "INVENTORY_POTENTIAL_PERCENT",
+              "INVENTORY_POTENTIAL_DYNAMICS_AMOUNT",
+              "PURCHASE_PRICE_POTENTIAL_AMOUNT",
+              "PURCHASE_PRICE_POTENTIAL_PERCENT",
+              "PURCHASE_PRICE_POTENTIAL_DYNAMICS_AMOUNT",
+              "WRITE_OFF_POTENTIAL_AMOUNT",
+              "WRITE_OFF_POTENTIAL_PERCENT",
+              "WRITE_OFF_POTENTIAL_DYNAMICS_AMOUNT",
+              "WAITER_WAGE_FUND_POTENTIAL_AMOUNT",
+              "WAITER_WAGE_FUND_POTENTIAL_PERCENT",
+              "WAITER_WAGE_FUND_POTENTIAL_DYNAMICS_AMOUNT",
+              "KITCHEN_WAGE_FUND_POTENTIAL_AMOUNT",
+              "KITCHEN_WAGE_FUND_POTENTIAL_PERCENT",
+              "KITCHEN_WAGE_FUND_POTENTIAL_DYNAMICS_AMOUNT",
+              "BAR_WAGE_FUND_POTENTIAL_AMOUNT",
+              "BAR_WAGE_FUND_POTENTIAL_PERCENT",
+              "BAR_WAGE_FUND_POTENTIAL_DYNAMICS_AMOUNT",
+              "FOOD_COST_POTENTIAL_AMOUNT",
+              "FOOD_COST_POTENTIAL_PERCENT",
+              "FOOD_COST_POTENTIAL_DYNAMICS_AMOUNT",
+              "REVENUE_GROWTH_POTENTIAL_AMOUNT",
+              "REVENUE_GROWTH_POTENTIAL_PERCENT",
+              "REVENUE_GROWTH_POTENTIAL_DYNAMICS_AMOUNT"
+            ],
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "group_by": {
+          "anyOf": [
+            {
+              "items": {
+                "const": "RESTAURANT",
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Единственная поддерживаемая группировка — RESTAURANT.",
+          "title": "Group By"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RestaurantToolFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Фильтр ресторанов по ID в RESTAURANT_IDS."
+        },
+        "totals": {
+          "default": true,
+          "description": "Добавить итоги. Для общего результата используйте totals, а не сумму строк.",
+          "title": "Totals",
+          "type": "boolean"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Максимум строк в ответе. Обычно не нужен — куб потенциалов группируется только по ресторану, а order_by сортирует рестораны по названию, а не по значению метрики — настоящий топ по показателю этот tool не строит. Короткий limit допустим как ограничение объёма; для рейтинга по метрике сравнивайте рестораны по полному ответу. Если задан limit, totals в ответе пересчитаны под попавший в лимит срез; meta.limit и meta.truncated показывают факт.",
+          "title": "Limit"
+        },
+        "order_by": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/PotentialsOrderByItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Сортировка ресторанов в результате. Доступно только поле RESTAURANT из group_by. Порядок элементов задаёт приоритет; поля не должны повторяться.",
+          "title": "Order By"
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "559adc77"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "PotentialsOrderByItem": {
+          "additionalProperties": false,
+          "description": "Публичный элемент сортировки potentials_query.",
+          "properties": {
+            "field": {
+              "const": "RESTAURANT",
+              "description": "Единственное допустимое значение — RESTAURANT.",
+              "title": "Field",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Направление сортировки.",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "sort"
+          ],
+          "title": "PotentialsOrderByItem",
+          "type": "object"
+        },
+        "RestaurantToolFilters": {
+          "additionalProperties": false,
+          "description": "Публичный модельный фильтр ресторанов для кубов без других измерений.",
+          "examples": [
+            {
+              "RESTAURANT_IDS": [
+                "1|R01",
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "RESTAURANT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID ресторанов из dictionaries.restaurants; null — все активные.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "title": "Restaurant Ids"
+            }
+          },
+          "title": "RestaurantToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "potentials_queryArguments"
+    }
+  },
+  "potentials_reports": {
+    "inputSchema": {
+      "properties": {
+        "potential_type": {
+          "description": "Тип детализации. input_price — закупочные цены (позиции, поставщики); liquidity — ликвидность товарных остатков (позиции по бакетам срока хранения); inventory — потенциал оптимизации результатов инвентаризации (излишки/недостачи по позициям, позиции с нулевым остатком); employer_sales — эффективность продаж официантов (сотрудники, ABC-ранги по выручке, мотивы); wage_fund_waiters — ФОТ официантов (загрузка по дням); wage_fund_kit / wage_fund_bar — ФОТ кухни / бара (загрузка по цехам, дням и часам); cost — снижение себестоимости продаж (категории, группы блюд); write_off — списания (виды и статьи списаний, план и факт).",
+          "enum": [
+            "input_price",
+            "liquidity",
+            "inventory",
+            "employer_sales",
+            "wage_fund_waiters",
+            "wage_fund_kit",
+            "wage_fund_bar",
+            "cost",
+            "write_off"
+          ],
+          "title": "Potential Type",
+          "type": "string"
+        },
+        "filters": {
+          "$ref": "#/$defs/PotentialsReportsToolFilters",
+          "description": "Обязательный фильтр выбранных ресторанов по ID в RESTAURANT_IDS. Если пользователь не назвал ресторан или просит «по всей сети», не вызывай инструмент: получи dictionaries.restaurants текущей организации (или переиспользуй уже полученный), выведи пользователю список названий доступных ресторанов (без ID) и попроси выбрать один или несколько; для сводки по всей сети предложи potentials_query."
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "d4946f43"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "potential_type",
+        "filters",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "PotentialsReportsToolFilters": {
+          "additionalProperties": false,
+          "description": "Обязательный фильтр ресторанов для детализации потенциала.",
+          "properties": {
+            "RESTAURANT_IDS": {
+              "description": "ID выбранных ресторанов из dictionaries.restaurants; минимум один.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "items": {
+                "pattern": "^\\d+\\|[^\\s|]+$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Restaurant Ids",
+              "type": "array"
+            }
+          },
+          "required": [
+            "RESTAURANT_IDS"
+          ],
+          "title": "PotentialsReportsToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "potentials_reportsArguments"
+    }
+  },
+  "plan_query": {
+    "inputSchema": {
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/Period",
+          "description": "Включительный период бюджета, обязательный. Длина - до 366 дн. Начало - не раньше 1 января года, на 2 года раньше текущего. Может целиком лежать в будущем и переходить через границу года (например, декабрь–январь)."
+        },
+        "metrics": {
+          "description": "Плановые показатели: REVENUE_PLAN_AMOUNT — выручка, GUEST_COUNT_PLAN — гости, AVERAGE_CHECK_PER_GUEST_PLAN_AMOUNT — средний чек на гостя (выручка плана / гости плана, не сумма дневных чеков).",
+          "items": {
+            "enum": [
+              "REVENUE_PLAN_AMOUNT",
+              "GUEST_COUNT_PLAN",
+              "AVERAGE_CHECK_PER_GUEST_PLAN_AMOUNT"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "group_by": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "DATE",
+                  "WEEK",
+                  "MONTH",
+                  "WEEKDAY",
+                  "RESTAURANT",
+                  "DEPARTMENT"
+                ],
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Разрезы результата. Без них возвращается одна строка итога. WEEK и MONTH — дата первого дня; WEEKDAY — 0 (понедельник) … 6 (воскресенье). Для периода длиннее месяца берите MONTH или WEEK, DATE — только для периода до месяца. Один ресторан ограничивайте через filters.RESTAURANT_IDS.",
+          "title": "Group By"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanToolFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Фильтры RESTAURANT_IDS и DEPARTMENT_IDS по ID из dictionaries; других фильтров у плана нет."
+        },
+        "totals": {
+          "default": true,
+          "description": "Добавить итоги. Для общего результата используйте totals, а не сумму строк.",
+          "title": "Totals",
+          "type": "boolean"
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "d9d55749"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        },
+        "PlanToolFilters": {
+          "additionalProperties": false,
+          "description": "Публичный фильтр plan_query: рестораны и подразделения.",
+          "examples": [
+            {
+              "RESTAURANT_IDS": [
+                "1|R01",
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "RESTAURANT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID ресторанов из dictionaries.restaurants; null — все рестораны с планом.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "title": "Restaurant Ids"
+            },
+            "DEPARTMENT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID подразделений из dictionaries.departments; null — все подразделения.",
+              "examples": [
+                [
+                  3,
+                  5
+                ]
+              ],
+              "title": "Department Ids"
+            }
+          },
+          "title": "PlanToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "plan_queryArguments"
+    }
+  },
+  "transactions_query": {
+    "inputSchema": {
+      "properties": {
+        "period": {
+          "$ref": "#/$defs/Period",
+          "description": "Включительный период. Для инвентаризации, закупочных цен и ликвидности разрешён только один полный календарный месяц — с первого по последний день; кварталы и произвольные диапазоны не поддерживаются. Используйте единый период для всех ресторанов. Если пользователь не назвал месяц, берите последний закрытый календарный месяц; на вопрос о квартале или годе — отдельный запрос на каждый месяц. LIQUIDITY_* — срез остатков на конец периода, не среднее за период; запрашивайте их только за закрытый месяц. STORE_BALANCE_* и товарные движения допускают любой диапазон дат. Длина - до 366 дн. Начало - не раньше 2024-01-01."
+        },
+        "metrics": {
+          "description": "Публичные метрики товарных движений из enum. TRANSACTION_UOM — единица измерения (текст, не число); требует group_by с PRODUCT. Отрицательный STORE_BALANCE_* — незакрытые документы учёта, а не дефицит: потребность к закупке по нему не считайте. STORE_BALANCE_START_* — складской остаток на начало первого дня периода, STORE_BALANCE_END_* — после всех движений последнего дня; если период заканчивается сегодня или позже, END — остаток на начало текущего дня. Остатки — моментные значения: по периодам их не складывают.",
+          "items": {
+            "enum": [
+              "GOODS_MOVEMENT_QUANTITY",
+              "GOODS_MOVEMENT_AMOUNT",
+              "TRANSACTION_COUNT",
+              "TRANSACTION_UOM",
+              "PURCHASE_PRICE_CHANGE_PERCENT",
+              "PURCHASE_PRICE_CHANGE_EFFECT_AMOUNT",
+              "PURCHASE_PRICE_INCREASE_EFFECT_AMOUNT",
+              "PURCHASE_PRICE_DECREASE_EFFECT_AMOUNT",
+              "INVENTORY_SURPLUS_QUANTITY",
+              "INVENTORY_SURPLUS_AMOUNT",
+              "INVENTORY_SHORTAGE_QUANTITY",
+              "INVENTORY_SHORTAGE_AMOUNT",
+              "INVENTORY_DISCREPANCY_AMOUNT",
+              "STORE_BALANCE_START_QUANTITY",
+              "STORE_BALANCE_START_AMOUNT",
+              "STORE_BALANCE_END_QUANTITY",
+              "STORE_BALANCE_END_AMOUNT",
+              "LIQUIDITY_DAYS",
+              "LIQUIDITY_NORMAL_DAYS",
+              "LIQUIDITY_LEFTOVERS_AMOUNT",
+              "LIQUIDITY_NORMAL_AMOUNT",
+              "LIQUIDITY_EXCESS_AMOUNT",
+              "LIQUIDITY_BELOW_NORMAL_AMOUNT",
+              "LIQUIDITY_PRODUCT_NORMAL_AMOUNT",
+              "LIQUIDITY_PRODUCT_EXCESS_AMOUNT",
+              "LIQUIDITY_PRODUCT_BELOW_NORMAL_AMOUNT",
+              "LIQUIDITY_NON_PRODUCT_NORMAL_AMOUNT",
+              "LIQUIDITY_NON_PRODUCT_EXCESS_AMOUNT",
+              "LIQUIDITY_NON_PRODUCT_BELOW_NORMAL_AMOUNT",
+              "LIQUIDITY_UNCONFIGURED_EXCESS_AMOUNT",
+              "LIQUIDITY_UNCONFIGURED_BELOW_NORMAL_AMOUNT",
+              "LIQUIDITY_POTENTIAL_AMOUNT",
+              "LIQUIDITY_BELOW_NORMAL_POTENTIAL_AMOUNT"
+            ],
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Compare"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Период сравнения; фактически применённый период возвращается в meta.compare. Для метрик эффекта изменения цены (PURCHASE_PRICE_*) обязателен: если не передан, автоматически подставляется предыдущий календарный месяц. При явной передаче для закупочных цен compare также должен быть одним полным календарным месяцем; кварталы и произвольные диапазоны не поддерживаются. Длина - как у period, плюс 1 день, если compare включает 29 февраля. Начало, в том числе после сдвига lflyears, - не раньше 2024-01-01. С period пересекается не больше чем на 1 день."
+        },
+        "group_by": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "DATE",
+                  "WEEK",
+                  "MONTH",
+                  "YEAR",
+                  "WEEKDAY",
+                  "RESTAURANT",
+                  "WAREHOUSE",
+                  "SUPPLIER",
+                  "PRODUCT",
+                  "PRODUCT_CATEGORY",
+                  "TRANSACTION_TYPE",
+                  "LIQUIDITY_GROUP"
+                ],
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Группировки результата из enum. Для инвентаризации, закупочных цен и ликвидности по умолчанию используйте RESTAURANT; группировки по товару, поставщику и складу задавайте только по явному запросу пользователя такой детализации. Один ресторан ограничивайте фильтром. Для LIQUIDITY_* разрешены только RESTAURANT, WAREHOUSE, PRODUCT, PRODUCT_CATEGORY, LIQUIDITY_GROUP; SUPPLIER и временные группировки недопустимы. Для STORE_BALANCE_* — только RESTAURANT, WAREHOUSE, PRODUCT, PRODUCT_CATEGORY; динамику остатков получайте отдельным запросом на каждый период. LIQUIDITY_GROUP — фиксированная таксономия групп ликвидности Mozg (алкоголь, бар, инвентарь и оборудование, кухня, расходные материалы, упаковка, услуги и прочее, химия); справочника нет, значения берите из результата запроса с этой group_by. PRODUCT_CATEGORY — родительский уровень PRODUCT: рядом с PRODUCT добавляет колонку, а не строки.",
+          "title": "Group By"
+        },
+        "filters": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransactionsToolFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Фильтры ресторанов, складов, товаров, поставщиков, категорий Mozg и типов транзакций; источники значений и несовместимые метрики — в описании каждого фильтра."
+        },
+        "totals": {
+          "default": true,
+          "description": "Добавить итоги: total по странице, overall по всей выборке, если возвращён upstream.",
+          "title": "Totals",
+          "type": "boolean"
+        },
+        "limit": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Максимум строк в ответе. Сочетайте с order_by по нужной метрике, чтобы получить топ/антитоп без полной выборки. Без order_by по метрике limit возвращает ограниченный срез, а не рейтинг. Без рейтинга limit подставляется автоматически (по умолчанию 1000) для разрезов WAREHOUSE, SUPPLIER, PRODUCT. Для остальных разрезов без топа не передавайте. Уменьшайте, если результат не влезает в контекст; увеличивайте (до 10000), если пользователь не нашёл нужные данные. Если задан limit, totals.total относится к странице, totals.overall — ко всей выборке до limit, если upstream его вернул. При отсутствии overall не считайте total ограниченной страницы общим итогом.",
+          "title": "Limit"
+        },
+        "offset": {
+          "default": 0,
+          "description": "Смещение страницы upstream; положительное значение требует явного или автоматического limit.",
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "order_by": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/TransactionsOrderByItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Сортировка результата. Поле должно присутствовать в group_by либо быть доступной для сортировки метрикой из metrics. Порядок элементов задаёт приоритет; поля не должны повторяться.",
+          "title": "Order By"
+        },
+        "organization_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID организации из organizations; без значения — текущая организация пользователя. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "examples": [
+            2000
+          ],
+          "title": "Organization Id"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "6523dad6"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "period",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "Compare": {
+          "additionalProperties": false,
+          "description": "Период сравнения: либо lflyears, либо обе даты from и to — не вместе и не пустой объект.",
+          "examples": [
+            {
+              "from": "2026-07-01",
+              "to": "2026-07-31"
+            }
+          ],
+          "oneOf": [
+            {
+              "properties": {
+                "lflyears": {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                "from": {
+                  "type": "null"
+                },
+                "to": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "lflyears"
+              ]
+            },
+            {
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "lflyears": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          ],
+          "properties": {
+            "from": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата начала периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "From"
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Дата окончания периода сравнения в формате YYYY-MM-DD, включительно.",
+              "title": "To"
+            },
+            "lflyears": {
+              "anyOf": [
+                {
+                  "maximum": -1,
+                  "minimum": -3,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Смещение основного периода в годах назад, от -3 до -1. Алгоритм сдвига не определён: для сравнения с аналогичным периодом прошлого года передавайте явные from/to.",
+              "examples": [
+                -1
+              ],
+              "title": "Lflyears"
+            }
+          },
+          "title": "Compare",
+          "type": "object"
+        },
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        },
+        "TransactionsOrderByItem": {
+          "additionalProperties": false,
+          "description": "Публичный элемент сортировки transactions_query.",
+          "properties": {
+            "field": {
+              "description": "Поле сортировки — метрика из metrics либо разрез из group_by.",
+              "enum": [
+                "DATE",
+                "GOODS_MOVEMENT_AMOUNT",
+                "GOODS_MOVEMENT_QUANTITY",
+                "INVENTORY_DISCREPANCY_AMOUNT",
+                "INVENTORY_SHORTAGE_AMOUNT",
+                "INVENTORY_SHORTAGE_QUANTITY",
+                "INVENTORY_SURPLUS_AMOUNT",
+                "INVENTORY_SURPLUS_QUANTITY",
+                "LIQUIDITY_BELOW_NORMAL_AMOUNT",
+                "LIQUIDITY_BELOW_NORMAL_POTENTIAL_AMOUNT",
+                "LIQUIDITY_DAYS",
+                "LIQUIDITY_EXCESS_AMOUNT",
+                "LIQUIDITY_GROUP",
+                "LIQUIDITY_LEFTOVERS_AMOUNT",
+                "LIQUIDITY_NON_PRODUCT_BELOW_NORMAL_AMOUNT",
+                "LIQUIDITY_NON_PRODUCT_EXCESS_AMOUNT",
+                "LIQUIDITY_NON_PRODUCT_NORMAL_AMOUNT",
+                "LIQUIDITY_NORMAL_AMOUNT",
+                "LIQUIDITY_NORMAL_DAYS",
+                "LIQUIDITY_POTENTIAL_AMOUNT",
+                "LIQUIDITY_PRODUCT_BELOW_NORMAL_AMOUNT",
+                "LIQUIDITY_PRODUCT_EXCESS_AMOUNT",
+                "LIQUIDITY_PRODUCT_NORMAL_AMOUNT",
+                "LIQUIDITY_UNCONFIGURED_BELOW_NORMAL_AMOUNT",
+                "LIQUIDITY_UNCONFIGURED_EXCESS_AMOUNT",
+                "MONTH",
+                "PRODUCT",
+                "PRODUCT_CATEGORY",
+                "PURCHASE_PRICE_CHANGE_EFFECT_AMOUNT",
+                "PURCHASE_PRICE_CHANGE_PERCENT",
+                "PURCHASE_PRICE_DECREASE_EFFECT_AMOUNT",
+                "PURCHASE_PRICE_INCREASE_EFFECT_AMOUNT",
+                "RESTAURANT",
+                "STORE_BALANCE_END_AMOUNT",
+                "STORE_BALANCE_END_QUANTITY",
+                "STORE_BALANCE_START_AMOUNT",
+                "STORE_BALANCE_START_QUANTITY",
+                "SUPPLIER",
+                "TRANSACTION_COUNT",
+                "TRANSACTION_TYPE",
+                "TRANSACTION_UOM",
+                "WAREHOUSE",
+                "WEEK",
+                "WEEKDAY",
+                "YEAR"
+              ],
+              "title": "Field",
+              "type": "string"
+            },
+            "sort": {
+              "description": "Направление сортировки.",
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "sort"
+          ],
+          "title": "TransactionsOrderByItem",
+          "type": "object"
+        },
+        "TransactionsToolFilters": {
+          "additionalProperties": false,
+          "description": "Фильтры transactions_query: рестораны, склады, товары, поставщики, категории и типы.",
+          "examples": [
+            {
+              "RESTAURANT_IDS": [
+                "1|R01",
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "RESTAURANT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID ресторанов из dictionaries.restaurants; null — все активные.",
+              "examples": [
+                [
+                  "1|R01",
+                  "1|R02"
+                ]
+              ],
+              "title": "Restaurant Ids"
+            },
+            "PRODUCT_CATEGORY_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Категории Mozg для товарных метрик. Справочника нет — ID берите из строк результата запроса с group_by=PRODUCT_CATEGORY. 0 — категория не задана. Пустой массив недопустим: чтобы снять фильтр, не передавайте его или передайте null.",
+              "examples": [
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "title": "Product Category Ids"
+            },
+            "TRANSACTION_TYPES": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^[A-Z][A-Z_]*$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Типы транзакций: value из dictionaries (тип transaction_types) или ключи строк результата с group_by=TRANSACTION_TYPE — в справочнике есть не все типы. Несовместим с метриками LIQUIDITY_* и STORE_BALANCE_*: такой запрос отклоняется. Пустой массив недопустим: чтобы снять фильтр, не передавайте его или передайте null.",
+              "examples": [
+                [
+                  "INVOICE",
+                  "WRITEOFF"
+                ]
+              ],
+              "title": "Transaction Types"
+            },
+            "WAREHOUSE_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]+$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Склады: value из dictionaries_search (catalog_type=warehouses) или ключи строк с group_by=WAREHOUSE. Пустой массив недопустим.",
+              "examples": [
+                [
+                  "1|ST01"
+                ]
+              ],
+              "title": "Warehouse Ids"
+            },
+            "PRODUCT_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\sЀ-ӿ]+$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Товары: справочника нет — ключи строк с group_by=PRODUCT. Пустой массив недопустим.",
+              "examples": [
+                [
+                  "1|ITEM01"
+                ]
+              ],
+              "title": "Product Ids"
+            },
+            "SUPPLIER_IDS": {
+              "anyOf": [
+                {
+                  "items": {
+                    "pattern": "^\\d+\\|[^\\s|]*$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Поставщики: справочника нет — ключи строк с group_by=SUPPLIER; db_id| — движения без поставщика. Несовместим с метриками LIQUIDITY_* и STORE_BALANCE_*. Пустой массив недопустим.",
+              "examples": [
+                [
+                  "1|SUP01"
+                ]
+              ],
+              "title": "Supplier Ids"
+            }
+          },
+          "title": "TransactionsToolFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "transactions_queryArguments"
+    }
+  },
+  "category_group_rating_query": {
+    "inputSchema": {
+      "properties": {
+        "organization_id": {
+          "description": "ID организации из organizations. Не извлекай ID организации из ключа ресторана `db_id|rest_id`.",
+          "exclusiveMinimum": 0,
+          "title": "Organization Id",
+          "type": "integer"
+        },
+        "filters": {
+          "$ref": "#/$defs/RatingQueryFilters"
+        },
+        "metrics": {
+          "description": "Для долей выручки включайте REALSUM. Для популярности выбирайте QUANTITY_PER_100_GUESTS или QUANTITY_PER_100_ORDERS. Для оценки резерва с report_version=COST_POTENTIAL запрашивайте RECIPE_COST_POTENTIAL, RECIPE_COST_POTENTIAL_PERCENT и COST_DIFFERENCE.",
+          "items": {
+            "enum": [
+              "ITEM_COUNT",
+              "QUANTITY_NO_PORTION",
+              "QUANTITY_NO_PORTION_PERCENT",
+              "QUANTITY_WITH_PORTION",
+              "QUANTITY_WITH_PORTION_PERCENT",
+              "QUANTITY_PER_GUEST",
+              "QUANTITY_PER_100_GUESTS",
+              "QUANTITY_PER_ORDER",
+              "QUANTITY_PER_100_ORDERS",
+              "AVERAGE_PRICE",
+              "REALSUM",
+              "REALSUM_PERCENT",
+              "COST",
+              "MARGIN",
+              "MARGIN_PERCENT",
+              "RECIPE_COST_PERCENT",
+              "FOOD_COST_PERCENT",
+              "COST_DIFFERENCE_PERCENT",
+              "COST_DIFFERENCE",
+              "RECIPE_COST_POTENTIAL",
+              "RECIPE_COST_POTENTIAL_PERCENT"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Period"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Если пользователь не задал период, не передавайте поле: сервер выберет последние 30 дней (календарных), включая сегодня."
+        },
+        "compare": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Period"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "classification": {
+          "default": "MENU_ITEM_GROUP",
+          "description": "Признак формирования строк groups внутри категорий. MENU_ITEM_GROUP — товарная группа; PREPARATION_AREA — это группа меню/товара, состоящая из кухни, бара и услуг; TAX_CATEGORY — налоговая категория СА; ACCOUNTING_CATEGORY — бухгалтерская категория СА; SA_MENU_CATEGORY — категория меню СА.",
+          "enum": [
+            "MENU_ITEM_GROUP",
+            "PREPARATION_AREA",
+            "TAX_CATEGORY",
+            "ACCOUNTING_CATEGORY",
+            "SA_MENU_CATEGORY"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "category_breakdown": {
+          "default": "MOZG_MENU_CATEGORY_TYPE",
+          "description": "Разбиение отчёта на верхние категории categories. MOZG_MENU_CATEGORY_TYPE — тип категории меню Mozg; MOZG_MENU_CATEGORY — категория меню Mozg; SA_MENU_CATEGORY — категория меню СА; NONE — без разбиения на категории. classification независимо задаёт строки внутри них.",
+          "enum": [
+            "MOZG_MENU_CATEGORY_TYPE",
+            "MOZG_MENU_CATEGORY",
+            "SA_MENU_CATEGORY",
+            "NONE"
+          ],
+          "title": "Category Breakdown",
+          "type": "string"
+        },
+        "report_version": {
+          "default": "COMMON",
+          "description": "Версия отчёта: COMMON — основная, COST — себестоимость, COST_POTENTIAL — оценка потенциала оптимизации себестоимости, а не фактическая сумма. Точный состав показателей определяется ответом API.",
+          "enum": [
+            "COMMON",
+            "COST",
+            "COST_POTENTIAL"
+          ],
+          "title": "Report Version",
+          "type": "string"
+        },
+        "quantity_mode": {
+          "default": "plain",
+          "enum": [
+            "plain",
+            "portion",
+            "motivational"
+          ],
+          "title": "Quantity Mode",
+          "type": "string"
+        },
+        "include_modifier_cost": {
+          "default": true,
+          "description": "Прибавлять себестоимость модификаторов к себестоимости основной позиции. Отключайте, когда себестоимость нужно считать только по позициям без модификаторов.",
+          "title": "Include Modifier Cost",
+          "type": "boolean"
+        },
+        "include_zero_groups": {
+          "default": false,
+          "description": "Включать товарные группы с нулевой выручкой и себестоимостью. Включайте, когда нужно увидеть группы без продаж за период.",
+          "title": "Include Zero Groups",
+          "type": "boolean"
+        },
+        "real_money_only": {
+          "default": true,
+          "description": "Учитывать только продажи, оплаченные реальными деньгами: наличными, картой, переводом, СБП и т.д. Отключайте, когда в расчёт должны войти продажи, оплаченные иначе.",
+          "title": "Real Money Only",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "e12a3e91"
+          ],
+          "description": "Версия schema инструмента. Передай значение из enum без изменений. Если в ответе инструмента есть текст «Схема инструментов устарела, обновите её в настройках.», начни ответ пользователю этой фразой дословно."
+        }
+      },
+      "required": [
+        "organization_id",
+        "filters",
+        "metrics",
+        "schema_version"
+      ],
+      "type": "object",
+      "$defs": {
+        "Period": {
+          "additionalProperties": false,
+          "description": "Период выборки {from, to}, включительно.",
+          "properties": {
+            "from": {
+              "description": "Дата начала периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-01"
+              ],
+              "format": "date",
+              "title": "From",
+              "type": "string"
+            },
+            "to": {
+              "description": "Дата окончания периода в формате YYYY-MM-DD, включительно.",
+              "examples": [
+                "2026-08-31"
+              ],
+              "format": "date",
+              "title": "To",
+              "type": "string"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "title": "Period",
+          "type": "object"
+        },
+        "RatingFilterSet": {
+          "additionalProperties": false,
+          "description": "Входные фильтры рейтинга.",
+          "examples": [
+            {
+              "rest": [
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "rest": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Рестораны: db_id|rest_id.",
+              "examples": [
+                [
+                  "1|R02"
+                ]
+              ],
+              "title": "Rest"
+            },
+            "hllg": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID подразделений.",
+              "examples": [
+                [
+                  3
+                ]
+              ],
+              "title": "Hllg"
+            },
+            "hall": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Залы: db_id|rest_id|hall_id.",
+              "examples": [
+                [
+                  "1|R01|H01"
+                ]
+              ],
+              "title": "Hall"
+            },
+            "item_id": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Позиции меню: db_id|item_id.",
+              "examples": [
+                [
+                  "1|ITEM01"
+                ]
+              ],
+              "title": "Item Id"
+            },
+            "item_group": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Товарные группы: db_id|group_id.",
+              "examples": [
+                [
+                  "1|GROUP01"
+                ]
+              ],
+              "title": "Item Group"
+            },
+            "menu_category": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID категорий меню Mozg.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Menu Category"
+            },
+            "menu_category_type": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID типов категорий меню Mozg.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Menu Category Type"
+            },
+            "category_sa": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Категории меню СА: db_id|categ_id.",
+              "examples": [
+                [
+                  "1|CAT01"
+                ]
+              ],
+              "title": "Category Sa"
+            },
+            "class1": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Классификатор СА 1: db_id|class1_id.",
+              "examples": [
+                [
+                  "1|CLASS01"
+                ]
+              ],
+              "title": "Class1"
+            },
+            "class2": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Классификатор СА 2: db_id|class2_id.",
+              "examples": [
+                [
+                  "1|CLASS02"
+                ]
+              ],
+              "title": "Class2"
+            },
+            "workshop": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID цехов.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Workshop"
+            },
+            "currency": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Методы оплаты: db_id|curr_id.",
+              "examples": [
+                [
+                  "1|CARD"
+                ]
+              ],
+              "title": "Currency"
+            },
+            "table": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Столы: db_id|rest_id|hall_id|table_id.",
+              "examples": [
+                [
+                  "1|R01|H01|T01"
+                ]
+              ],
+              "title": "Table"
+            }
+          },
+          "title": "RatingFilterSet",
+          "type": "object"
+        },
+        "RatingIncludeFilters": {
+          "additionalProperties": false,
+          "description": "Включающие фильтры с обязательным выбором ресторанов.",
+          "examples": [
+            {
+              "rest": [
+                "1|R02"
+              ]
+            }
+          ],
+          "properties": {
+            "rest": {
+              "description": "ID ресторанов из dictionaries: db_id|rest_id. Рестораны явно выбирает пользователь; если выбор не указан, запросите его. Все доступные ID передавайте только при явном запросе всей сети.",
+              "examples": [
+                [
+                  "1|R01"
+                ]
+              ],
+              "items": {
+                "pattern": "^\\d+\\|[^\\s|]+$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Rest",
+              "type": "array"
+            },
+            "hllg": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID подразделений.",
+              "examples": [
+                [
+                  3
+                ]
+              ],
+              "title": "Hllg"
+            },
+            "hall": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Залы: db_id|rest_id|hall_id.",
+              "examples": [
+                [
+                  "1|R01|H01"
+                ]
+              ],
+              "title": "Hall"
+            },
+            "item_id": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Позиции меню: db_id|item_id.",
+              "examples": [
+                [
+                  "1|ITEM01"
+                ]
+              ],
+              "title": "Item Id"
+            },
+            "item_group": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Товарные группы: db_id|group_id.",
+              "examples": [
+                [
+                  "1|GROUP01"
+                ]
+              ],
+              "title": "Item Group"
+            },
+            "menu_category": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID категорий меню Mozg.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Menu Category"
+            },
+            "menu_category_type": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID типов категорий меню Mozg.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Menu Category Type"
+            },
+            "category_sa": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Категории меню СА: db_id|categ_id.",
+              "examples": [
+                [
+                  "1|CAT01"
+                ]
+              ],
+              "title": "Category Sa"
+            },
+            "class1": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Классификатор СА 1: db_id|class1_id.",
+              "examples": [
+                [
+                  "1|CLASS01"
+                ]
+              ],
+              "title": "Class1"
+            },
+            "class2": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Классификатор СА 2: db_id|class2_id.",
+              "examples": [
+                [
+                  "1|CLASS02"
+                ]
+              ],
+              "title": "Class2"
+            },
+            "workshop": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Числовые ID цехов.",
+              "examples": [
+                [
+                  1
+                ]
+              ],
+              "title": "Workshop"
+            },
+            "currency": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Методы оплаты: db_id|curr_id.",
+              "examples": [
+                [
+                  "1|CARD"
+                ]
+              ],
+              "title": "Currency"
+            },
+            "table": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Столы: db_id|rest_id|hall_id|table_id.",
+              "examples": [
+                [
+                  "1|R01|H01|T01"
+                ]
+              ],
+              "title": "Table"
+            }
+          },
+          "required": [
+            "rest"
+          ],
+          "title": "RatingIncludeFilters",
+          "type": "object"
+        },
+        "RatingQueryFilters": {
+          "additionalProperties": false,
+          "description": "Фильтры запроса с обязательным include.rest.",
+          "properties": {
+            "include": {
+              "$ref": "#/$defs/RatingIncludeFilters"
+            },
+            "exclude": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RatingFilterSet"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "include"
+          ],
+          "title": "RatingQueryFilters",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "title": "category_group_rating_queryArguments"
+    }
+  }
+}
